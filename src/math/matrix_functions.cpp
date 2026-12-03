@@ -19,7 +19,7 @@ Vector matrix_rotate(Vector& vec, std::array<double, 9>& M)
              M[3] * vec.x + M[4] * vec.y + M[5] * vec.z,
              M[6] * vec.x + M[7] * vec.y + M[8] * vec.z };
 }
-/*! \brief Plain cross product, without the normalization Vector::cross() applies.
+/*! \brief Plain cross product, without the normalization Vector::cross_normed() applies.
  *
  * Vector::cross_normed() normalizes its result, which is convenient for the call sites
  * that only want a rotation axis.
