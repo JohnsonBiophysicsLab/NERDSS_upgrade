@@ -163,12 +163,14 @@ void cupi_coordinates_correctly_translate_with_rotation_0() {
 
   Coord finalcrds = calculate_update_position_interface(targCom, ifacecrds);
 
-  std::cout << std::setprecision(16) << "These are the final coords " << finalcrds.x << " "
-            << finalcrds.y << " " << finalcrds.z << "\n";
-
   Coord rightAnswer{34.35533905932737, 36.35533905932737, -1.731912112470987e-16};
 
-  
+  EXPECT_DOUBLE_EQ(finalcrds.x,rightAnswer.x) << "finalcrds.x must equal pre-calculated correct answer: "
+                                              << rightAnswer.x << std::endl;
+  EXPECT_DOUBLE_EQ(finalcrds.y,rightAnswer.y) << "finalcrds.y must equal pre-calculated correct answer: "
+                                              << rightAnswer.y << std::endl;
+  EXPECT_DOUBLE_EQ(finalcrds.z,rightAnswer.z) << "finalcrds.z must equal pre-calculated correct answer: "
+                                              << rightAnswer.z << std::endl;
 }
 
 // -----------------------------------------------------------------------------
