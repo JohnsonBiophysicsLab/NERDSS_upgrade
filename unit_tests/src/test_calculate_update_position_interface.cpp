@@ -161,18 +161,7 @@ void cupi_coordinates_correctly_translate_with_rotation_0() {
 
   Coord ifacecrds = moleculeList[0].interfaceList[0].coord;
 
-  std::cerr.precision(16);
-  std::cerr << "targCom: " << targCom.comCoord.x << ", " << targCom.comCoord.y << ", " << targCom.comCoord.z << std::endl;
-  std::cerr << "targCom.trajRot: " << targCom.trajRot.x << ", " << targCom.trajRot.y << ", " << targCom.trajRot.z << std::endl;
-  std::cerr << "targCom.numberOfComplexes: " << targCom.numberOfComplexes << std::endl;
-  std::cerr << "targCom.currNumberComTypes: " << targCom.currNumberComTypes << std::endl;
-  std::cerr << "targCom.currNumberMolTypes: " << targCom.currNumberMolTypes << std::endl;
-
-  std::cerr << "ifacecrds: " << ifacecrds.x << ", " << ifacecrds.y << ", " << ifacecrds.z << std::endl;
-
   Coord finalcrds = calculate_update_position_interface(targCom, ifacecrds);
-
-//   std::cerr << "finalcrds: " << finalcrds.x << " " << finalcrds.y << " " << finalcrds.z << std::endl;
 
   Coord rightAnswer{34.94112549695428, 34.94112549695428, 0.0};
 

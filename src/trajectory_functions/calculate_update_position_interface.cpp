@@ -28,23 +28,6 @@ Coord calculate_update_position_interface(const Complex& targCom, const Coord if
     std::array<double, 9> Crdset = inner_coord_set(COM, COMnew);
     std::array<double, 9> Crdsetnew = inner_coord_set_new(COM, COMnew);
 
-    std::cerr << "dangle: " << dangle << std::endl;
-    std::cerr << "ifacecrds: " << ifacecrds.x << ", " << ifacecrds.y << ", " << ifacecrds.z << std::endl;
-    std::cerr << "COM: " << COM.x << ", " << COM.y << ", " << COM.z << std::endl;
-    std::cerr << "COMnew: " << COMnew.x << ", " << COMnew.y << ", " << COMnew.z << std::endl;
-    std::cerr << "Crdset: ";
-    for(int i=0; i<9; i++)
-    {
-        std::cerr << Crdset[i] << " ";
-    }
-    std::cerr << std::endl;
-    std::cerr << "Crdsetnew: ";
-    for(int i=0; i<9; i++)
-    {
-        std::cerr << Crdsetnew[i] << " ";
-    }
-    std::cerr << std::endl;
-
     // updates interface coordinates
     finalcrds = translate_on_sphere(ifacecrds, COM, COMnew, Crdset, Crdsetnew);
     finalcrds = rotate_on_sphere(finalcrds, COMnew, Crdsetnew, dangle);
