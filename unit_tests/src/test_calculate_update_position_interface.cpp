@@ -152,14 +152,23 @@ void cupi_coordinates_correctly_translate_with_rotation_0() {
 
   targCom.trajRot.x = 0;  // dangle is 0; no rotation
 
-  targCom.trajTrans.x = 1;
-  targCom.trajTrans.y = 1;
-  targCom.trajTrans.z = 0;
+  targCom.trajTrans.x = 1.0;
+  targCom.trajTrans.y = 1.0;
+  targCom.trajTrans.z = 0.0;
 
   // plan: have it calculate the right answer from translate so we can then plug that into the test
   // and check that they are equal and then we do the same for translate + rotate
 
   Coord ifacecrds = moleculeList[0].interfaceList[0].coord;
+
+  std::cerr.precision(16);
+  std::cerr << "targCom: " << targCom.comCoord.x << ", " << targCom.comCoord.y << ", " << targCom.comCoord.z << std::endl;
+  std::cerr << "targCom.trajRot: " << targCom.trajRot.x << ", " << targCom.trajRot.y << ", " << targCom.trajRot.z << std::endl;
+  std::cerr << "targCom.numberOfComplexes: " << targCom.numberOfComplexes << std::endl;
+  std::cerr << "targCom.currNumberComTypes: " << targCom.currNumberComTypes << std::endl;
+  std::cerr << "targCom.currNumberMolTypes: " << targCom.currNumberMolTypes << std::endl;
+
+  std::cerr << "ifacecrds: " << ifacecrds.x << ", " << ifacecrds.y << ", " << ifacecrds.z << std::endl;
 
   Coord finalcrds = calculate_update_position_interface(targCom, ifacecrds);
 
