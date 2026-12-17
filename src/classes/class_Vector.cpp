@@ -114,8 +114,9 @@ Vector Vector::vector_projection(Vector normal)
 
 void Vector::normalize()
 {
+    double TOL{1.0E-8};
     calc_magnitude();
-    if (magnitude == 0) {
+    if (magnitude < TOL) {
         //dividing by zero results in NANs
         magnitude = 1;
         //    std::cout <<"WARNING: NORMALIZING A VECTOR OF ZERO LENGTH "<<std::endl;
