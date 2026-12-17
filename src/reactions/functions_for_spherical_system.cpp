@@ -240,10 +240,14 @@ std::array<double, 9> inner_coord_set(Coord com, Coord comnew)
     } else {
         i = Vector { com.x, com.y, com.z };
         i.normalize();
+        std::cerr << "i: " << i.x << " " << i.y << " " << i.z << std::endl;
         v = Vector { comnew.x, comnew.y, comnew.z };
         v.normalize();
+        std::cerr << "v: " << v.x << " " << v.y << " " << v.z << std::endl;
         k = i.cross_normed(v);
         j = k.cross_normed(i);
+        std::cerr << "k: " << k.x << " " << k.y << " " << k.z << std::endl;
+        std::cerr << "j: " << j.x << " " << j.y << " " << j.z << std::endl;
     }
     i.normalize();
     j.normalize();
